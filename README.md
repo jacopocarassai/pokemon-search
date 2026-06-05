@@ -6,7 +6,7 @@
 
 ## 🔴 Live Demo
 
-👉 **[pokemon-search.vercel.app](https://pokemon-search.vercel.app)** ← update this link after Vercel deploy
+👉 **[https://pokemon-search-bdbfw4l9e-jacopo88s-projects.vercel.app/](https://pokemon-search-bdbfw4l9e-jacopo88s-projects.vercel.app/)**
 
 ---
 
