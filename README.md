@@ -140,9 +140,8 @@ Each result card has a left accent stripe and the detail page header takes the o
 
 - **CRGA live demo** — GeneratedAnswer component is built and ready; waiting for org-level activation
 - **Passage Retrieval API** — POV: grounding LLM answers in the Pokédex catalog for complex queries like *"what's the best counter for a Dragon-type?"*
-- **Relevance tuning** — boost legendary Pokémon for queries like "strongest" or "rarest"
+- **Relevance tuning** — boost legendary Pokémon for queries like "strongest" or "rarest" (✅ DONE)
 - **Personalisation** — track clicked Pokémon and surface related types/generations
 
 ---
 
-*Coveo Pokémon Challenge — Jacopo Carassai — June 2026*
