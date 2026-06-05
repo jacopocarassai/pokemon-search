@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { buildFacet } from '@coveo/headless';
 import { engine } from './CoveoEngine';
+import { flightRouterStateSchema } from 'next/dist/server/app-render/types';
 
 const typeFacet = buildFacet(engine, { options: { field: 'pokemontype', facetId: 'pokemontype' } });
 const generationFacet = buildFacet(engine, { options: { field: 'pokemongeneration', facetId: 'pokemongeneration' } });
@@ -11,8 +12,28 @@ function FacetPanel({ title, state, facet }: {
   title: string;
   state: typeof typeFacet.state;
   facet: typeof typeFacet;
-}) {
+  }) 
+  {
+
+
   if (!state.values.length) return null;
+
+  const sortIt = [
+    "Generation 1", "Generation 2", "Generation 3",
+    "Generation 4", "Generation 5", "Generation 6",
+    "Generation 7", "Generation 8", "Generation 9"
+  ];
+
+  function updateOrderedArray<T extends { value: string }>(array: T[], order: string[]): T[] {
+    return [...array].sort(  // ← spread to avoid mutating read-only array
+      (a, b) => order.indexOf(a.value) - order.indexOf(b.value)
+    );
+  }
+
+  const isGeneration = state.facetId.toLowerCase() === "pokemongeneration";
+  const displayValues = isGeneration
+    ? updateOrderedArray([...state.values], sortIt)
+    : state.values;
 
   return (
     <div style={{
@@ -37,7 +58,7 @@ function FacetPanel({ title, state, facet }: {
         </h3>
       </div>
       <ul style={{ listStyle: 'none', padding: '8px', margin: 0 }}>
-        {state.values.map((value) => (
+        {displayValues.map((value) => (
           <li key={value.value}>
             <label style={{
               display: 'flex',
