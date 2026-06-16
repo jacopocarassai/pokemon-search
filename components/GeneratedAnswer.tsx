@@ -18,6 +18,12 @@ export default function GeneratedAnswer() {
     return unsubscribe;
   }, []);
 
+  // Debug: log errors
+  if (state.error) {
+    console.error('RGA error:', state.error);
+    return null;
+  }
+
   if (!state.isVisible) return null;
   if (!state.isLoading && !state.answer) return null;
 
@@ -29,6 +35,7 @@ export default function GeneratedAnswer() {
       borderRadius: '10px',
       padding: '20px 24px',
       marginBottom: '24px',
+      marginTop: '20px'
     }}>
       {/* Header */}
       <div style={{
@@ -37,28 +44,38 @@ export default function GeneratedAnswer() {
         gap: '10px',
         marginBottom: '12px',
       }}>
-        <span style={{ fontSize: '16px' }}>✨</span>
+        <span style={{ fontSize: '26px' }}>✨</span>
         <p style={{
           fontFamily: 'var(--font-pixel)',
-          fontSize: '7px',
+          fontSize: '17px',
           color: 'var(--yellow)',
           margin: 0,
           letterSpacing: '2px',
         }}>
           AI ANSWER
         </p>
+        {/* Streaming indicator */}
+        {state.isStreaming && (
+          <span style={{
+            fontFamily: 'var(--font-pixel)',
+            fontSize: '6px',
+            color: 'var(--text-muted)',
+            marginLeft: 'auto',
+          }}>
+            GENERATING...
+          </span>
+        )}
       </div>
 
-      {/* Answer text */}
+      {/* Answer — shows while streaming too */}
       {state.isLoading && !state.answer ? (
         <p style={{
           fontFamily: 'var(--font-pixel)',
           fontSize: '8px',
           color: 'var(--text-muted)',
           margin: 0,
-          letterSpacing: '1px',
         }}>
-          GENERATING...
+          THINKING...
         </p>
       ) : (
         <p style={{
@@ -69,15 +86,19 @@ export default function GeneratedAnswer() {
           fontFamily: 'Courier New, monospace',
         }}>
           {state.answer}
+          {/* Blinking cursor while streaming */}
+          {state.isStreaming && (
+            <span style={{ animation: 'blink 1s step-end infinite' }}>▋</span>
+          )}
         </p>
       )}
 
-      {/* Citations */}
-      {state.citations && state.citations.length > 0 && (
+      {/* Citations — only after streaming completes */}
+      {!state.isStreaming && state.citations && state.citations.length > 0 && (
         <div style={{ borderTop: '1px solid var(--border)', paddingTop: '12px' }}>
           <p style={{
             fontFamily: 'var(--font-pixel)',
-            fontSize: '6px',
+            fontSize: '14px',
             color: 'var(--text-muted)',
             margin: '0 0 8px',
             letterSpacing: '2px',
@@ -87,13 +108,14 @@ export default function GeneratedAnswer() {
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
             {state.citations.map((citation) => (
               
-            <a key={citation.id}
+              <a key={citation.id}
                 href={citation.uri}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => generatedAnswer.logCitationClick(citation.id)}
                 style={{
                   fontFamily: 'var(--font-pixel)',
-                  fontSize: '7px',
+                  fontSize: '13px',
                   color: 'var(--yellow)',
                   textDecoration: 'none',
                   background: 'var(--surface-2)',

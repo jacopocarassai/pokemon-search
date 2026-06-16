@@ -77,8 +77,8 @@ export default function Home() {
               <Sort />
             </div>
           )}
-          <GeneratedAnswer />
           <ResultList />
+          <GeneratedAnswer />
           <Pager />
         </section>
       </div>
